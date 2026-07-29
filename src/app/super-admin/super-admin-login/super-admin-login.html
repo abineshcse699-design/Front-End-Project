@@ -1,34 +1,40 @@
-<main class="max-w-md mx-auto px-6 py-12 font-['IBM_Plex_Mono'] text-white">
-  <h1 class="text-xl mb-1">Super Admin</h1>
-  <p class="text-sm text-[#9AA3B8] mb-8">Sign in to create and manage tenant organizations.</p>
+<main class="min-h-screen bg-[#161C2B] flex items-center justify-center px-6 py-16 font-['IBM_Plex_Mono']">
+  <div class="w-full max-w-3xl">
+    <div class="text-center mb-14">
+      <h1 class="text-6xl text-white mb-5 font-semibold">Super Admin</h1>
+      <p class="text-xl text-[#9AA3B8]">Sign in to create and manage tenant organizations.</p>
+    </div>
 
-  <div class="bg-[#232B40] border border-[#323C56] rounded-lg p-6">
-    <label class="block text-xs text-[#9AA3B8] mb-1.5" for="email">Email</label>
-    <input
-      id="email"
-      type="email"
-      [(ngModel)]="email"
-      class="w-full bg-[#161C2B] border border-[#323C56] text-white rounded-md px-3 py-2.5 text-sm mb-4 focus:outline-none focus:border-[#E8B4B8]"
-    />
+    <div class="bg-[#1C2333] border border-[#323C56] rounded-3xl p-14 shadow-2xl">
+      <label class="block text-base text-[#9AA3B8] mb-3 tracking-wide uppercase" for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        [(ngModel)]="email"
+        class="w-full bg-[#0F1420] border border-[#323C56] text-white rounded-xl px-6 py-5 text-lg mb-8 focus:outline-none focus:border-[#E8B4B8] focus:ring-1 focus:ring-[#E8B4B8] transition-colors"
+      />
 
-    <label class="block text-xs text-[#9AA3B8] mb-1.5" for="password">Password</label>
-    <input
-      id="password"
-      type="password"
-      [(ngModel)]="password"
-      class="w-full bg-[#161C2B] border border-[#323C56] text-white rounded-md px-3 py-2.5 text-sm mb-4 focus:outline-none focus:border-[#E8B4B8]"
-    />
+      <label class="block text-base text-[#9AA3B8] mb-3 tracking-wide uppercase" for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        [(ngModel)]="password"
+        class="w-full bg-[#0F1420] border border-[#323C56] text-white rounded-xl px-6 py-5 text-lg mb-10 focus:outline-none focus:border-[#E8B4B8] focus:ring-1 focus:ring-[#E8B4B8] transition-colors"
+      />
 
-    <button
-      (click)="submit()"
-      [disabled]="loading()"
-      class="bg-[#E8B4B8] text-[#1C2333] font-semibold text-sm rounded-md px-4 py-2.5 disabled:opacity-60"
-    >
-      {{ loading() ? 'Signing in…' : 'Log in' }}
-    </button>
+      <button
+        (click)="submit()"
+        [disabled]="loading()"
+        class="w-full bg-[#E8B4B8] text-[#1C2333] font-semibold text-lg rounded-xl px-4 py-5 disabled:opacity-60 hover:opacity-90 transition-opacity"
+      >
+        {{ loading() ? 'Signing in…' : 'Log in' }}
+      </button>
 
-    @if (error()) {
-      <p class="text-[#E8807E] text-sm mt-3">{{ error() }}</p>
-    }
+      @if (error()) {
+        <p class="text-[#E8807E] text-base mt-6 text-center">{{ error() }}</p>
+      }
+    </div>
+
+    <p class="text-center text-base text-[#4A5470] mt-10">Byepo Technologies — Feature Flag Management</p>
   </div>
 </main>

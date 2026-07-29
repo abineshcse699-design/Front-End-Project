@@ -1,69 +1,72 @@
-<main class="max-w-2xl mx-auto px-6 py-12 font-['IBM_Plex_Mono'] text-white">
-  <div class="flex items-center justify-between mb-1">
-    <h1 class="text-xl">Organizations</h1>
-    <button
-      (click)="logout()"
-      class="border border-[#323C56] text-[#9AA3B8] text-xs rounded-md px-3 py-1.5"
-    >
-      Log out
-    </button>
-  </div>
-  <p class="text-sm text-[#9AA3B8] mb-8">
-    Every organization created here becomes a tenant. Org admins sign up against one of these.
-  </p>
-
-  <div class="bg-[#232B40] border border-[#323C56] rounded-lg p-6 mb-6">
-    <label class="block text-xs text-[#9AA3B8] mb-1.5" for="orgName">New organization name</label>
-    <div class="flex gap-2.5 items-center">
-      <input
-        id="orgName"
-        [(ngModel)]="newOrgName"
-        placeholder="e.g. Acme Corp"
-        class="flex-1 bg-[#161C2B] border border-[#323C56] text-white rounded-md px-3 py-2.5 text-sm focus:outline-none focus:border-[#E8B4B8]"
-      />
+<main class="min-h-screen bg-[#161C2B] font-['IBM_Plex_Mono'] text-white px-6 py-14">
+  <div class="max-w-4xl mx-auto">
+    <div class="flex items-center justify-between mb-3">
+      <h1 class="text-4xl font-semibold">Organizations</h1>
       <button
-        (click)="createOrganization()"
-        class="bg-[#E8B4B8] text-[#1C2333] font-semibold text-sm rounded-md px-4 py-2.5 whitespace-nowrap"
+        (click)="logout()"
+        class="border border-[#323C56] text-[#9AA3B8] text-sm rounded-lg px-5 py-2.5 hover:border-[#E8B4B8] hover:text-white transition-colors"
       >
-        Create
+        Log out
       </button>
     </div>
-    @if (error()) {
-      <p class="text-[#E8807E] text-sm mt-2.5">{{ error() }}</p>
-    }
-    @if (success()) {
-      <p class="text-[#8FD6A8] text-sm mt-2.5">{{ success() }}</p>
-    }
-  </div>
+    <p class="text-base text-[#9AA3B8] mb-10">
+      Every organization created here becomes a tenant. Org admins sign up against one of these.
+      <a routerLink="/admin/login" class="text-[#A8C8E8] underline ml-1">Go to Admin login →</a>
+    </p>
 
-  <div class="bg-[#232B40] border border-[#323C56] rounded-lg p-6">
-    <h2 class="text-sm mb-4">All organizations</h2>
+    <div class="bg-[#1C2333] border border-[#323C56] rounded-2xl p-8 mb-8 shadow-xl">
+      <label class="block text-sm text-[#9AA3B8] mb-2 tracking-wide uppercase" for="orgName">New organization name</label>
+      <div class="flex gap-3 items-center">
+        <input
+          id="orgName"
+          [(ngModel)]="newOrgName"
+          placeholder="e.g. Acme Corp"
+          class="flex-1 bg-[#0F1420] border border-[#323C56] text-white rounded-lg px-5 py-4 text-base focus:outline-none focus:border-[#E8B4B8] focus:ring-1 focus:ring-[#E8B4B8] transition-colors"
+        />
+        <button
+          (click)="createOrganization()"
+          class="bg-[#E8B4B8] text-[#1C2333] font-semibold text-base rounded-lg px-7 py-4 whitespace-nowrap hover:opacity-90 transition-opacity"
+        >
+          Create
+        </button>
+      </div>
+      @if (error()) {
+        <p class="text-[#E8807E] text-sm mt-4">{{ error() }}</p>
+      }
+      @if (success()) {
+        <p class="text-[#8FD6A8] text-sm mt-4">{{ success() }}</p>
+      }
+    </div>
 
-    @if (organizations().length === 0) {
-      <p class="text-[#9AA3B8] text-sm text-center py-5">
-        No organizations yet — create the first one above.
-      </p>
-    } @else {
-      <table class="w-full text-sm border-collapse">
-        <thead>
-          <tr class="text-[#9AA3B8] text-xs uppercase tracking-wide">
-            <th class="text-left py-2.5 px-2 border-b border-[#323C56]">ID</th>
-            <th class="text-left py-2.5 px-2 border-b border-[#323C56]">Name</th>
-            <th class="text-left py-2.5 px-2 border-b border-[#323C56]">Created</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (org of organizations(); track org.id) {
-            <tr>
-              <td class="py-2.5 px-2 border-b border-[#323C56]">{{ org.id }}</td>
-              <td class="py-2.5 px-2 border-b border-[#323C56]">{{ org.name }}</td>
-              <td class="py-2.5 px-2 border-b border-[#323C56]">
-                {{ org.createdAt | date: 'medium' }}
-              </td>
+    <div class="bg-[#1C2333] border border-[#323C56] rounded-2xl p-8 shadow-xl">
+      <h2 class="text-lg mb-6 font-semibold">All organizations</h2>
+
+      @if (organizations().length === 0) {
+        <p class="text-[#9AA3B8] text-base text-center py-10">
+          No organizations yet — create the first one above.
+        </p>
+      } @else {
+        <table class="w-full text-base border-collapse">
+          <thead>
+            <tr class="text-[#9AA3B8] text-sm uppercase tracking-wide">
+              <th class="text-left py-3 px-3 border-b border-[#323C56]">ID</th>
+              <th class="text-left py-3 px-3 border-b border-[#323C56]">Name</th>
+              <th class="text-left py-3 px-3 border-b border-[#323C56]">Created</th>
             </tr>
-          }
-        </tbody>
-      </table>
-    }
+          </thead>
+          <tbody>
+            @for (org of organizations(); track org.id) {
+              <tr>
+                <td class="py-3 px-3 border-b border-[#323C56]">{{ org.id }}</td>
+                <td class="py-3 px-3 border-b border-[#323C56]">{{ org.name }}</td>
+                <td class="py-3 px-3 border-b border-[#323C56]">
+                  {{ org.createdAt | date: 'medium' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
   </div>
 </main>
