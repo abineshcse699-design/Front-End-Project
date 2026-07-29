@@ -1,0 +1,93 @@
+<p>admin-auth works!</p>
+<main class="max-w-xl mx-auto px-6 py-12 font-['IBM_Plex_Mono'] text-white">
+  <h1 class="text-xl mb-1">Organization Admin</h1>
+  <p class="text-sm text-[#9AA3B8] mb-6">
+    Sign up against your organization, then manage its feature flags.
+  </p>
+
+  <div class="flex gap-2 mb-6">
+    <button
+      (click)="switchTab('login')"
+      [class]="tab() === 'login'
+        ? 'text-sm rounded-md px-4 py-1.5 border bg-[#A8C8E8] text-[#1C2333] border-[#A8C8E8]'
+        : 'text-sm rounded-md px-4 py-1.5 border text-[#9AA3B8] border-[#323C56]'"
+    >
+      Log in
+    </button>
+    <button
+      (click)="switchTab('signup')"
+      [class]="tab() === 'signup'
+        ? 'text-sm rounded-md px-4 py-1.5 border bg-[#A8C8E8] text-[#1C2333] border-[#A8C8E8]'
+        : 'text-sm rounded-md px-4 py-1.5 border text-[#9AA3B8] border-[#323C56]'"
+    >
+      Sign up
+    </button>
+  </div>
+
+  @if (tab() === 'login') {
+    <div class="bg-[#232B40] border border-[#323C56] rounded-lg p-6">
+      <label class="block text-xs text-[#9AA3B8] mb-1.5" for="loginEmail">Email</label>
+      <input
+        id="loginEmail"
+        type="email"
+        [(ngModel)]="loginEmail"
+        placeholder="admin@yourorg.com"
+        class="w-full bg-[#161C2B] border border-[#323C56] text-white rounded-md px-3 py-2.5 text-sm mb-4 focus:outline-none focus:border-[#A8C8E8]"
+      />
+      <label class="block text-xs text-[#9AA3B8] mb-1.5" for="loginPassword">Password</label>
+      <input
+        id="loginPassword"
+        type="password"
+        [(ngModel)]="loginPassword"
+        class="w-full bg-[#161C2B] border border-[#323C56] text-white rounded-md px-3 py-2.5 text-sm mb-4 focus:outline-none focus:border-[#A8C8E8]"
+      />
+      <button
+        (click)="submitLogin()"
+        class="bg-[#A8C8E8] text-[#1C2333] font-semibold text-sm rounded-md px-4 py-2.5"
+      >
+        Log in
+      </button>
+      @if (loginError()) {
+        <p class="text-[#E8807E] text-sm mt-2.5">{{ loginError() }}</p>
+      }
+    </div>
+  } @else {
+    <div class="bg-[#232B40] border border-[#323C56] rounded-lg p-6">
+      <label class="block text-xs text-[#9AA3B8] mb-1.5" for="orgId">Organization ID</label>
+      <input
+        id="orgId"
+        type="number"
+        [(ngModel)]="signupOrgId"
+        placeholder="Ask your super admin for this"
+        class="w-full bg-[#161C2B] border border-[#323C56] text-white rounded-md px-3 py-2.5 text-sm mb-4 focus:outline-none focus:border-[#A8C8E8]"
+      />
+      <label class="block text-xs text-[#9AA3B8] mb-1.5" for="signupEmail">Email</label>
+      <input
+        id="signupEmail"
+        type="email"
+        [(ngModel)]="signupEmail"
+        placeholder="admin@yourorg.com"
+        class="w-full bg-[#161C2B] border border-[#323C56] text-white rounded-md px-3 py-2.5 text-sm mb-4 focus:outline-none focus:border-[#A8C8E8]"
+      />
+      <label class="block text-xs text-[#9AA3B8] mb-1.5" for="signupPassword">Password</label>
+      <input
+        id="signupPassword"
+        type="password"
+        [(ngModel)]="signupPassword"
+        class="w-full bg-[#161C2B] border border-[#323C56] text-white rounded-md px-3 py-2.5 text-sm mb-4 focus:outline-none focus:border-[#A8C8E8]"
+      />
+      <button
+        (click)="submitSignup()"
+        class="bg-[#A8C8E8] text-[#1C2333] font-semibold text-sm rounded-md px-4 py-2.5"
+      >
+        Create account
+      </button>
+      @if (signupError()) {
+        <p class="text-[#E8807E] text-sm mt-2.5">{{ signupError() }}</p>
+      }
+      @if (signupSuccess()) {
+        <p class="text-[#8FD6A8] text-sm mt-2.5">{{ signupSuccess() }}</p>
+      }
+    </div>
+  }
+</main>

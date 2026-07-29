@@ -1,0 +1,96 @@
+<p>admin-dashboard works!</p>
+<main class="max-w-3xl mx-auto px-6 py-12 font-['IBM_Plex_Mono'] text-white">
+  <div class="flex items-center justify-between mb-1">
+    <h1 class="text-xl">Feature Flags — {{ adminService.orgName() || 'your org' }}</h1>
+    <button
+      (click)="logout()"
+      class="border border-[#323C56] text-[#9AA3B8] text-xs rounded-md px-3 py-1.5"
+    >
+      Log out
+    </button>
+  </div>
+  <p class="text-sm text-[#9AA3B8] mb-6">Flags here are scoped to your organization only.</p>
+
+  <div class="bg-[#232B40] border border-[#323C56] rounded-lg p-6 mb-6">
+    <div class="flex gap-2.5 items-end">
+      <div class="flex-1">
+        <label class="block text-xs text-[#9AA3B8] mb-1.5" for="flagKey">New feature key</label>
+        <input
+          id="flagKey"
+          [(ngModel)]="newKey"
+          placeholder="e.g. dark_mode"
+          class="w-full bg-[#161C2B] border border-[#323C56] text-white rounded-md px-3 py-2.5 text-sm focus:outline-none focus:border-[#A8C8E8]"
+        />
+      </div>
+      <label class="flex items-center gap-1.5 text-sm text-[#9AA3B8] pb-2.5">
+        <input type="checkbox" [(ngModel)]="newEnabled" />
+        Enabled
+      </label>
+      <button
+        (click)="createFlag()"
+        class="bg-[#A8C8E8] text-[#1C2333] font-semibold text-sm rounded-md px-4 py-2.5 whitespace-nowrap"
+      >
+        Add flag
+      </button>
+    </div>
+    @if (error()) {
+      <p class="text-[#E8807E] text-sm mt-2.5">{{ error() }}</p>
+    }
+  </div>
+
+  <div class="bg-[#232B40] border border-[#323C56] rounded-lg p-6">
+    <h2 class="text-sm mb-4">All flags</h2>
+
+    @if (flags().length === 0) {
+      <p class="text-[#9AA3B8] text-sm text-center py-5">
+        No feature flags yet — add one above.
+      </p>
+    } @else {
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-[#9AA3B8] text-xs uppercase tracking-wide">
+            <th class="text-left py-2.5 px-2 border-b border-[#323C56]">Key</th>
+            <th class="text-left py-2.5 px-2 border-b border-[#323C56]">Status</th>
+            <th class="text-left py-2.5 px-2 border-b border-[#323C56]">Updated</th>
+            <th class="text-left py-2.5 px-2 border-b border-[#323C56]"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (flag of flags(); track flag.id) {
+            <tr>
+              <td class="py-2.5 px-2 border-b border-[#323C56]">{{ flag.key }}</td>
+              <td class="py-2.5 px-2 border-b border-[#323C56]">
+                <span
+                  [class]="flag.enabled
+                    ? 'text-xs px-2 py-0.5 rounded-full uppercase tracking-wide bg-[#8FD6A8]/15 text-[#8FD6A8]'
+                    : 'text-xs px-2 py-0.5 rounded-full uppercase tracking-wide bg-[#E8807E]/15 text-[#E8807E]'"
+                >
+                  {{ flag.enabled ? 'enabled' : 'disabled' }}
+                </span>
+              </td>
+              <td class="py-2.5 px-2 border-b border-[#323C56]">
+                {{ flag.updatedAt | date: 'medium' }}
+              </td>
+              <td class="py-2.5 px-2 border-b border-[#323C56]">
+                <div class="flex gap-2">
+                  <button
+                    (click)="toggleFlag(flag)"
+                    class="text-xs border border-[#323C56] text-[#9AA3B8] rounded-md px-2.5 py-1"
+                  >
+                    {{ flag.enabled ? 'Disable' : 'Enable' }}
+                  </button>
+                  <button
+                    (click)="deleteFlag(flag)"
+                    class="text-xs bg-[#E8807E] text-[#1C2333] rounded-md px-2.5 py-1"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</main>

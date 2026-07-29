@@ -1,0 +1,50 @@
+<p>user-check works!</p>
+<main class="max-w-lg mx-auto px-6 py-12 font-['IBM_Plex_Mono'] text-white">
+  <h1 class="text-xl mb-1">Check a feature flag</h1>
+  <p class="text-sm text-[#9AA3B8] mb-8">
+    Pick your organization, enter the feature key, and see if it's on.
+  </p>
+
+  <div class="bg-[#232B40] border border-[#323C56] rounded-lg p-6">
+    <label class="block text-xs text-[#9AA3B8] mb-1.5" for="orgSelect">Organization</label>
+    <select
+      id="orgSelect"
+      [(ngModel)]="selectedOrgId"
+      class="w-full bg-[#161C2B] border border-[#323C56] text-white rounded-md px-3 py-2.5 text-sm mb-4 focus:outline-none focus:border-[#C6E88B]"
+    >
+      @if (organizations().length === 0) {
+        <option [ngValue]="null">No organizations yet</option>
+      }
+      @for (org of organizations(); track org.id) {
+        <option [ngValue]="org.id">{{ org.name }}</option>
+      }
+    </select>
+
+    <label class="block text-xs text-[#9AA3B8] mb-1.5" for="featureKey">Feature key</label>
+    <input
+      id="featureKey"
+      [(ngModel)]="featureKey"
+      placeholder="e.g. dark_mode"
+      class="w-full bg-[#161C2B] border border-[#323C56] text-white rounded-md px-3 py-2.5 text-sm mb-4 focus:outline-none focus:border-[#C6E88B]"
+    />
+
+    <button
+      (click)="checkFeature()"
+      class="w-full bg-[#C6E88B] text-[#1C2333] font-semibold text-sm rounded-md px-4 py-2.5"
+    >
+      Check feature
+    </button>
+
+    @if (result()) {
+      <div
+        [class]="result()!.status === 'on'
+          ? 'mt-5 p-4 rounded-md text-sm bg-[#C6E88B]/10 border border-[#C6E88B] text-[#C6E88B]'
+          : result()!.status === 'off'
+            ? 'mt-5 p-4 rounded-md text-sm bg-[#E8807E]/10 border border-[#E8807E] text-[#E8807E]'
+            : 'mt-5 p-4 rounded-md text-sm bg-[#9AA3B8]/10 border border-[#323C56] text-[#9AA3B8]'"
+      >
+        {{ result()!.message }}
+      </div>
+    }
+  </div>
+</main>
